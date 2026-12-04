@@ -16,9 +16,19 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="theme-dark">
-  <!-- オープニングスプラッシュ（1+2 融合ハイブリッドアニメーション） -->
+  <!-- オープニングスプラッシュ（Firstイントロ ➔ 1+2融合ハイブリッドアニメーション） -->
   <div id="app-splash" class="app-splash anim-fusion" role="presentation">
     <div class="splash-mesh-bg"></div>
+
+    <!-- 第1段階：First ブランドロゴイントロ -->
+    <div class="splash-brand-intro" id="splash-brand-intro">
+      <div class="brand-intro-card">
+        <img src="first-logo-header.png" alt="First" class="brand-intro-logo">
+        <div class="brand-intro-sheen"></div>
+      </div>
+      <div class="brand-intro-sub">HVAC FIELD SYSTEMS</div>
+    </div>
+
     <div class="splash-blue-aura"></div>
     <div class="splash-pulse-ring splash-pulse-1"></div>
     <div class="splash-pulse-ring splash-pulse-2"></div>
@@ -217,7 +227,7 @@
     <header class="app-header">
       <div class="header-main">
         <div class="header-brand">
-          <img src="app-icon-header.png" alt="HVAC Analyzer Icon" class="header-app-icon" width="40" height="40">
+          <img src="first-logo-header.png" alt="First Logo" class="header-app-icon" width="68" height="42">
           <div class="header-title-group">
             <span class="header-badge">HVAC ANALYZER</span>
             <h1 class="header-title">空調エラー即引き</h1>

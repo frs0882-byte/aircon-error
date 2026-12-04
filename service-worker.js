@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hvac-error-cache-v3';
+const CACHE_NAME = 'hvac-error-cache-v6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -10,7 +10,8 @@ const ASSETS_TO_CACHE = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './app-icon-header.png'
+  './app-icon-header.png',
+  './first-logo-header.png'
 ];
 
 self.addEventListener('install', (event) => {

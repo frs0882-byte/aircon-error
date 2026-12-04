@@ -60,9 +60,10 @@
     performSearch();
   }
 
-  // オープニングスプラッシュ制御（1+2 融合ハイブリッドアニメーション）
+  // オープニングスプラッシュ制御（Firstロゴイントロ ➔ 1+2 融合ハイブリッドアニメーション）
   function startOpeningSplash() {
     const splashEl = document.getElementById("app-splash");
+    const brandIntroEl = document.getElementById("splash-brand-intro");
     const heroText = document.getElementById("splash-hero-text");
     const statusText = document.getElementById("splash-status");
     const skipBtn = document.getElementById("btn-skip-splash");
@@ -94,7 +95,8 @@
       return;
     }
 
-    requestAnimationFrame(() => {
+    function runMainFusionSequence() {
+      if (isClosed) return;
       splashEl.classList.add("play");
 
       const statusSteps = [
@@ -132,7 +134,17 @@
         });
       }
 
-      timers.push(setTimeout(finishSplash, 2350));
+      timers.push(setTimeout(finishSplash, 2150));
+    }
+
+    requestAnimationFrame(() => {
+      if (brandIntroEl) {
+        // 第1段階：Firstブランドロゴイントロを再生し、フェード切り替え時にFUSIONアニメーションへ移行
+        brandIntroEl.classList.add("intro-play");
+        timers.push(setTimeout(runMainFusionSequence, 1350));
+      } else {
+        runMainFusionSequence();
+      }
     });
   }
 

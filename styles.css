@@ -151,19 +151,21 @@ html, body {
 }
 
 .header-app-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 9px;
-  border: 1.5px solid rgba(245, 158, 11, 0.5);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  object-fit: cover;
+  width: 68px;
+  height: 42px;
+  background: #ffffff;
+  border-radius: 7px;
+  padding: 3px 5px;
+  border: 1.5px solid rgba(0, 180, 216, 0.65);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 10px rgba(0, 180, 216, 0.15);
+  object-fit: contain;
   flex-shrink: 0;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .header-app-icon:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(0, 180, 216, 0.4);
 }
 
 .header-title-group {
@@ -680,6 +682,20 @@ body.theme-light .symptom-drum-select option {
 }
 
 @media (max-width: 420px) {
+  .header-main {
+    padding: 10px 10px 8px;
+  }
+  .header-brand {
+    gap: 8px;
+  }
+  .header-app-icon {
+    height: 36px;
+    width: 58px;
+    padding: 2px 4px;
+  }
+  .header-title {
+    font-size: 1.02rem;
+  }
   .onscreen-keypad {
     padding: 5px 6px;
   }
@@ -1346,6 +1362,68 @@ body.theme-light .symptom-drum-select option {
   pointer-events: none;
 }
 
+/* 第1段階：First ブランドロゴイントロ */
+.splash-brand-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.splash-brand-intro.intro-play {
+  animation: sp-brand-intro-seq 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.brand-intro-card {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+  padding: 16px 24px;
+  border-radius: 18px;
+  border: 2px solid rgba(0, 180, 216, 0.75);
+  box-shadow: 0 0 42px rgba(0, 180, 216, 0.38), 0 14px 36px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.brand-intro-logo {
+  display: block;
+  width: min(190px, 52vw);
+  height: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.brand-intro-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -65%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.22), rgba(255, 255, 255, 0.75), transparent);
+  transform: skewX(-22deg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.splash-brand-intro.intro-play .brand-intro-sheen {
+  animation: sp-brand-sheen 0.8s ease-in-out 0.32s forwards;
+}
+
+.brand-intro-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #00d2ff;
+  text-shadow: 0 0 12px rgba(0, 210, 255, 0.45);
+}
+
 .splash-blue-aura {
   position: absolute;
   width: 340px;
@@ -1372,6 +1450,12 @@ body.theme-light .symptom-drum-select option {
   width: min(230px, 58vw);
   height: min(230px, 58vw);
   z-index: 10;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.anim-fusion.play .splash-hero-box {
+  opacity: 1;
 }
 
 .splash-hero-svg {
@@ -1611,12 +1695,27 @@ body.theme-light .symptom-drum-select option {
   100% { transform: scale(1); filter: brightness(1.08); }
 }
 
+@keyframes sp-brand-intro-seq {
+  0% { opacity: 0; transform: scale(0.9); }
+  18% { opacity: 1; transform: scale(1); }
+  76% { opacity: 1; transform: scale(1.015); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+@keyframes sp-brand-sheen {
+  0% { left: -65%; }
+  100% { left: 135%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app-splash * {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
   }
-  .sp-hex-chassis, .sp-err-group, .sp-turbine-glow, .sp-sub-stencil,
+  .splash-brand-intro {
+    display: none !important;
+  }
+  .splash-hero-box, .sp-hex-chassis, .sp-err-group, .sp-turbine-glow, .sp-sub-stencil,
   .splash-telemetry-brand, .splash-bar-track, .splash-telemetry-status {
     opacity: 1 !important;
     transform: none !important;
