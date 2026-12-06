@@ -294,6 +294,11 @@
 
     // 3. 検索クエリ絞り込み
     if (query) {
+      // コード先頭のゼロ表記揺れを吸収（例: F2 <-> F02, E3 <-> E03, 4 <-> 04）
+      const stripCodeZeros = (s) => (/^[A-Z]*\d+$/.test(s) ? s.replace(/^([A-Z]*)0+(\d+)$/, "$1$2") : s);
+      const isCodeQuery = /^[A-Z]*\d+$/.test(query);
+      const strippedQuery = stripCodeZeros(query);
+
       filtered = filtered.filter((item) => {
         const itemCode = normalizeText(item.code);
         const itemTitle = normalizeText(item.title);
@@ -303,8 +308,9 @@
         const itemKeywords = (item.keywords || []).map(k => normalizeText(k)).join(" ");
         const itemCauses = (item.possibleCauses || []).map(c => normalizeText(c)).join(" ");
 
-        // コード完全一致または前方一致
+        // コード完全一致、ゼロ表記揺れ一致、または前方/部分一致
         if (itemCode === query) return true;
+        if (isCodeQuery && stripCodeZeros(itemCode) === strippedQuery) return true;
         if (itemCode.startsWith(query)) return true;
         if (itemCode.includes(query)) return true;
 
@@ -319,15 +325,13 @@
         );
       });
 
-      // 並び替え: コード完全一致 > コード前方一致 > その他
+      // 並び替え: コード完全一致 > ゼロ表記揺れ一致 > コード前方一致 > その他
       filtered.sort((a, b) => {
         const aCode = normalizeText(a.code);
         const bCode = normalizeText(b.code);
-        if (aCode === query && bCode !== query) return -1;
-        if (bCode === query && aCode !== query) return 1;
-        if (aCode.startsWith(query) && !bCode.startsWith(query)) return -1;
-        if (bCode.startsWith(query) && !aCode.startsWith(query)) return 1;
-        return 0;
+        const aScore = aCode === query ? 4 : (isCodeQuery && stripCodeZeros(aCode) === strippedQuery ? 3 : (aCode.startsWith(query) ? 2 : (aCode.includes(query) ? 1 : 0)));
+        const bScore = bCode === query ? 4 : (isCodeQuery && stripCodeZeros(bCode) === strippedQuery ? 3 : (bCode.startsWith(query) ? 2 : (bCode.includes(query) ? 1 : 0)));
+        return bScore - aScore;
       });
     }
 
