@@ -408,6 +408,28 @@
         </div>
       ` : "";
 
+      // 出典・公式確認リンク
+      const sourceName = item.sourceName || maker.sourceName;
+      const sourceUrl = item.sourceUrl || maker.sourceUrl;
+      const sourceUrlAlt = item.sourceUrl ? item.sourceUrlAlt : maker.sourceUrlAlt;
+      const hasValidPrimaryUrl = typeof sourceUrl === "string" && sourceUrl.startsWith("https://");
+      const hasValidAltUrl = typeof sourceUrlAlt === "string" && sourceUrlAlt.startsWith("https://");
+      const sourceHtml = sourceName ? `
+        <div class="card-source-box">
+          <div class="source-meta">
+            <span class="source-label">出典</span>
+            <span class="source-name">${sourceName}</span>
+          </div>
+          ${(hasValidPrimaryUrl || hasValidAltUrl) ? `
+            <div class="source-links">
+              ${hasValidPrimaryUrl ? `<a class="source-link-btn" href="${sourceUrl}" target="_blank" rel="noopener noreferrer">公式ページで確認 ↗</a>` : ""}
+              ${hasValidAltUrl ? `<a class="source-link-btn source-link-alt" href="${sourceUrlAlt}" target="_blank" rel="noopener noreferrer">FAQ・技術相談 ↗</a>` : ""}
+            </div>
+          ` : ""}
+          <p class="source-note">※機種・シリーズ・製造年式により表示内容や該当箇所が異なる場合があります</p>
+        </div>
+      ` : "";
+
       return `
         <article class="error-card" style="--card-brand-color: ${maker.color};" data-id="${item.id}">
           <header class="card-header">
@@ -451,6 +473,9 @@
 
           <!-- リセット方法 -->
           ${resetHtml}
+
+          <!-- 出典・公式確認リンク -->
+          ${sourceHtml}
 
           <!-- カードフッター -->
           <footer class="card-footer">
